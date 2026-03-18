@@ -4,8 +4,14 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
+import redis.clients.jedis.Transaction;
 
 public class RateLimiter {
 
@@ -22,8 +28,17 @@ public class RateLimiter {
   }
 
   public boolean pass() {
-    // TODO: Implementation
-    return false;
+    long currentTimeSeconds = System.currentTimeMillis();
+    redis.zremrangeByScore(label,0,currentTimeSeconds - (timeWindowSeconds*1000));
+
+    if(redis.zcard(label) >= maxRequestCount)
+      return false;
+
+    Transaction transaction = redis.multi();
+    transaction.zadd(label,currentTimeSeconds,String.valueOf(currentTimeSeconds));
+    transaction.expire(label,timeWindowSeconds);
+    transaction.exec();
+    return true;
   }
 
   public static void main(String[] args) {
