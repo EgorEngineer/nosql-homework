@@ -22,7 +22,7 @@ CREATE TABLE posts_by_topic_and_day
     created_at TIMESTAMP,
     created_date DATE,
     topic_id INT,
-    PRIMARY KEY ((topic_id,created_date), created_at, user_id)
+    PRIMARY KEY ((topic_id,created_date), created_at, post_id)
 ) WITH clustering order by (created_at desc);
 
 
@@ -44,6 +44,9 @@ VALUES (4, 'person4', 5, 'person4 post', '2026-03-15 13:30:00');
 
 INSERT INTO posts_by_topic_and_day (user_id, username, post_id, content, created_at, created_date, topic_id)
 VALUES (1, 'person1', 1, 'person1 first post', '2026-03-15 10:00:00', '2026-03-15', 1);
+
+INSERT INTO posts_by_topic_and_day (user_id, username, post_id, content, created_at, created_date, topic_id)
+VALUES (1, 'person1', 6, 'person1 first post clone', '2026-03-15 10:00:00', '2026-03-15', 1);
 
 INSERT INTO posts_by_topic_and_day (user_id, username, post_id, content, created_at, created_date, topic_id)
 VALUES (1, 'person1', 2, 'person1 second post', '2026-03-16 12:30:00', '2026-03-16', 1);
