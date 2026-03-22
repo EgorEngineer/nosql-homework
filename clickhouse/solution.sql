@@ -4,7 +4,7 @@
 CREATE TABLE IF NOT EXISTS server_logs
 (
     timestamp Datetime,
-    user_id UInt16,
+    user_id UInt32,
     endpoint LowCardinality(String),
     response_time_ms UInt32,
     status_code UInt16
